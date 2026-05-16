@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>🌟 Aula de Matemática 🌟 | Números & Operações</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(145deg, #f8f9ff 0%, #eef2fa 100%);
+            font-family: 'Segoe UI', 'Roboto', 'Open Sans', system-ui, -apple-system, sans-serif;
+            line-height: 1.5;
+            padding: 20px;
+            color: #1a2c3e;
+        }
+
+        /* acessibilidade: contraste, foco, texto grande */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: rgba(255,255,255,0.85);
+            border-radius: 64px 48px 64px 48px;
+            box-shadow: 0 25px 45px rgba(0,0,0,0.1);
+            backdrop-filter: blur(2px);
+            overflow: hidden;
+            padding: 1.5rem 2rem 3rem 2rem;
+        }
+
+        @media (max-width: 780px) {
+            body { padding: 12px; }
+            .container { padding: 1rem; }
+        }
+
+        /* tipografia amigável */
+        h1, h2, h3 {
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+        h1 {
+            font-size: 2.8rem;
+            background: linear-gradient(135deg, #1F4E6E, #2A9D8F);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.05);
+        }
+        h2 {
+            font-size: 2rem;
+            border-left: 12px solid #F4A261;
+            padding-left: 20px;
+            margin: 30px 0 20px 0;
+        }
+        h3 {
+            font-size: 1.7rem;
+            margin: 20px 0 10px 0;
+            color: #2A9D8F;
+        }
+        p, li, .explicacao-texto, .passo, .card-text {
+            font-size: 1.2rem;
+            line-height: 1.5;
+        }
+        .card-text, .passo {
+            font-size: 1.15rem;
+        }
+        button, .btn {
+            background-color: #E9C46A;
+            border: none;
+            padding: 12px 24px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border-radius: 60px;
+            cursor: pointer;
+            transition: 0.2s;
+            margin: 6px 0;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+            color: #2d3e50;
+        }
+        button:hover, .btn:hover {
+            background-color: #F4A261;
+            transform: scale(0.98);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        input, .numero-input {
+            font-size: 1.4rem;
+            padding: 12px 18px;
+            border-radius: 48px;
+            border: 2px solid #cbd5e1;
+            width: 150px;
+            text-align: center;
+            background: white;
+            font-weight: bold;
+            margin: 8px;
+            transition: 0.1s;
+        }
+        input:focus {
+            border-color: #2A9D8F;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(42,157,143,0.3);
+        }
+        .grid-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 28px;
+            margin: 30px 0;
+        }
+        .card {
+            background: white;
+            border-radius: 48px;
+            padding: 1.5rem;
+            box-shadow: 0 12px 20px rgba(0,0,0,0.08);
+            transition: all 0.2s;
+            border: 1px solid rgba(244,162,97,0.3);
+        }
+        .card:hover {
+            transform: translateY(-5px);
+        }
+        .visual-box {
+            background: #FDF8EC;
+            border-radius: 32px;
+            padding: 20px;
+            margin: 20px 0;
+            text-align: center;
+            border: 2px dashed #F4A261;
+            word-break: break-word;
+        }
+        .emoji-big {
+            font-size: 2.2rem;
+            display: inline-block;
+            margin: 5px;
+        }
+        .passo-passo {
+            background: #EFF7F6;
+            border-radius: 28px;
+            padding: 18px;
+            margin-top: 20px;
+            border-left: 8px solid #2A9D8F;
+        }
+        .badge {
+            background: #2A9D8F;
+            color: white;
+            border-radius: 40px;
+            padding: 6px 18px;
+            font-size: 0.9rem;
+            display: inline-block;
+            margin-bottom: 12px;
+        }
+        .feedback {
+            font-weight: bold;
+            background: #fff3e0;
+            border-radius: 28px;
+            padding: 12px;
+            margin-top: 15px;
+        }
+        footer {
+            margin-top: 50px;
+            text-align: center;
+            font-size: 1rem;
+            border-top: 3px solid #E9C46A;
+            padding-top: 25px;
+            color: #2c5f6e;
+        }
+        .control-group {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+        }
+        .highlight {
+            background-color: #FFE8D4;
+            border-radius: 28px;
+            padding: 4px 12px;
+            font-weight: bold;
+        }
+        @media (max-width: 600px) {
+            h1 { font-size: 2rem; }
+            h2 { font-size: 1.6rem; }
+            .card-text { font-size: 1rem; }
+            .control-group { flex-direction: column; }
+        }
+        .divisores-demo {
+            font-family: monospace;
+            font-size: 1rem;
+            background: #eee;
+            border-radius: 28px;
+            padding: 12px;
+        }
+        button[aria-label] {
+            touch-action: manipulation;
+        }
+    </style>
+    <script>
+        // funções auxiliares globais
+        function isPrime(n) {
+            if (n <= 1) return false;
+            if (n <= 3) return true;
+            if (n % 2 === 0 || n % 3 === 0) return false;
+            for (let i = 5; i * i <= n; i += 6) {
+                if (n % i === 0 || n % (i + 2) === 0) return false;
+            }
+            return true;
+        }
+
+        function getParImparExplicacao(num) {
+            let resto = num % 2;
+            if (resto === 0) return `✅ ${num} é PAR! Porque ${num} ÷ 2 = ${num/2} exato, resto 0. Dá para dividir em dois grupos iguais.`;
+            else return `🔶 ${num} é ÍMPAR! Porque ${num} ÷ 2 = ${Math.floor(num/2)} e sobra 1 (resto 1). Sempre sobra um sozinho.`;
+        }
+    </script>
+</head>
+<body>
+<div class="container">
+    <header style="text-align: center; margin-bottom: 20px;">
+        <h1>🧸✨ Aula de Matemática ✨🧸</h1>
+        <p style="font-size: 1.3rem; background: #FFF3E0; border-radius: 50px; padding: 12px 25px; display: inline-block;">
+            📚 Com carinho, Professor Anderson Daniel 💖
+        </p>
+        <p style="margin-top: 20px;">🌈 <strong>Aqui você aprende no seu ritmo, com muitos exemplos visuais e passo a passo!</strong> 🌈<br>
+        Vamos explorar números, pares & ímpares, primos, soma, subtração, multiplicação e divisão. Tudo devagar, com calma e muito amor ❤️</p>
+    </header>
+
+    <!-- SEÇÃO 1: O QUE SÃO NÚMEROS? -->
+    <section>
+        <h2>🔢 1. O que são números?</h2>
+        <div class="card" style="background: #E8F3F1;">
+            <p>Números servem para <strong class="highlight">CONTAR, MEDIR e ORDENAR</strong>. Por exemplo: 1, 2, 3, 4, 5...<br>
+            Imagine maçãs 🍎, estrelas ⭐, dedos da mão 🖐️. Cada objeto corresponde a um número.</p>
+            <div class="visual-box">
+                <span class="emoji-big">🍎🍎🍎</span> = 3 &nbsp;&nbsp;&nbsp; 
+                <span class="emoji-big">🐧🐧🐧🐧</span> = 4 &nbsp;&nbsp;&nbsp;
+                <span class="emoji-big">⭐️⭐️⭐️⭐️⭐️</span> = 5
+                <p><small>💡 Dica: Quando juntamos números, fazemos contas!</small></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SEÇÃO 2: PARES E ÍMPARES (interativo e ilustrado) -->
+    <section>
+        <h2>🎲 2. Números Pares e Ímpares</h2>
+        <div class="grid-cards">
+            <div class="card">
+                <div class="badge">✨ PAR ✨</div>
+                <p><strong>Par:</strong> pode ser dividido em <strong>2 grupos iguais</strong> sem sobrar nenhum elemento.<br>
+                Ex: 4 🍎 🍎 | 🍎 🍎 (2 grupos com 2 maçãs). <strong>Terminam em 0,2,4,6,8.</strong></p>
+                <div class="visual-box" id="visualParImpar">
+                    <!-- visualização interativa -->
+                    <div id="parImparVis" style="font-size: 1.8rem; letter-spacing: 8px;">🍎🍎 | 🍎🍎</div>
+                    <p id="explicacaoParImpar" class="passo-passo" style="margin-top: 10px;">Clique no exemplo ou digite um número!</p>
+                </div>
+                <div class="control-group">
+                    <input type="number" id="numParImpar" placeholder="Digite um número" value="6" step="1">
+                    <button id="verificarParImpar">🔍 Verificar passo a passo</button>
+                </div>
+                <div id="resultadoParImpar" class="feedback"></div>
+            </div>
+            <div class="card">
+                <div class="badge">💛 APRENDA VISUALMENTE 💛</div>
+                <p><strong>Números Ímpares</strong>: ao dividir em 2 grupos, <strong>Sobra 1 unidade.</strong><br>  Ex: 5 → 🍎🍎 | 🍎🍎 e 1🍎 sozinho. <strong>Terminam em 1,3,5,7,9.</strong> </p>
+                <div class="visual-box">
+                    <div style="font-size: 1.6rem;">Exemplo prático: 7 🧸 = 🧸🧸 + 🧸🧸 + 🧸🧸 + 🧸 (sobra 1)</div>
+                </div>
+                <p><strong>💡 Dica do Cérebro</strong>: Nosso cérebro adora padrões! Pareamento facilita a memória.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SEÇÃO 3: NÚMEROS PRIMOS (explicação delicada e interativa) -->
+    <section>
+        <h2>🔐 3. Números Primos</h2>
+        <div class="card">
+            <p><strong>Número primo</strong> é aquele que só pode ser dividido exatamente por <strong>1 e por ele mesmo</strong>. Ele não pode ser dividido em grupos iguais menores (além de 1 e ele).<br>
+            Ex: 2, 3, 5, 7, 11, 13... <br>
+            ⚠️ O número 1 <strong>NÃO é primo</strong> porque tem apenas um divisor (ele mesmo).</p>
+            <div class="visual-box">
+                <p>🔍 Vamos testar se um número é primo com divisões passo a passo:</p>
+                <div class="control-group">
+                    <input type="number" id="numPrimo" placeholder="Número (1 a 100)" value="13" step="1" min="1" max="100">
+                    <button id="testarPrimo">🧪 Testar se é primo</button>
+                </div>
+                <div id="resultadoPrimo" class="passo-passo" style="background:#FAF0E1;"></div>
+            </div>
+            <p><strong>📖 Curiosidade:</strong> Primos são como "blocos fundamentais" da multiplicação. O cérebro gosta de quebrar números em pedaços, primos são especiais!</p>
+        </div>
+    </section>
+
+    <!-- SEÇÃO 4: OPERAÇÕES BÁSICAS (4 cards interativos + visualizações com emojis) -->
+    <section>
+        <h2>🧮 4. Operações Matemáticas</h2>
+        <p style="margin-bottom: 20px;"><strong>➕ Soma (juntar) | ➖ Subtração (tirar) | ✖️ Multiplicação (grupos iguais) | ➗ Divisão (compartilhar igualmente)</strong><br> 
+        Cada operação tem um exemplo visual! Mude os números e veja o passo a passo aparecer.</p>
+        <div class="grid-cards">
+            <!-- SOMA (CORRIGIDA) -->
+            <div class="card">
+                <h3>➕ SOMA (Juntar)</h3>
+                <p>Juntar quantidades: 2 + 3 = 5.</p>
+                <div class="control-group">
+                    <input type="number" id="somaA" value="3" step="1" style="width: 100px;"> +
+                    <input type="number" id="somaB" value="4" step="1" style="width: 100px;">
+                    <button id="calcularSoma">= Somar</button>
+                </div>
+                <div id="visualSoma" class="visual-box" style="min-height: 100px;">
+                    🍎🍎🍎  +  🍊🍊🍊🍊  =  🍎🍎🍎🍊🍊🍊🍊 (total 7 frutas)
+                </div>
+                <div id="passoSoma" class="passo-passo">Clique em somar para ver a explicação detalhada.</div>
+            </div>
+            <!-- SUBTRAÇÃO -->
+            <div class="card">
+                <h3>➖ SUBTRAÇÃO (Tirar)</h3>
+                <p>Quanto sobra depois de tirar uma quantidade.</p>
+                <div class="control-group">
+                    <input type="number" id="subA" value="7" step="1" style="width: 100px;"> -
+                    <input type="number" id="subB" value="2" step="1" style="width: 100px;">
+                    <button id="calcularSub">= Subtrair</button>
+                </div>
+                <div id="visualSub" class="visual-box">🍎🍎🍎🍎🍎🍎🍎  -  🍎🍎  =  🍎🍎🍎🍎🍎</div>
+                <div id="passoSub" class="passo-passo">Passo a passo: Comece com 7, retire 2, restam 5.</div>
+            </div>
+            <!-- MULTIPLICAÇÃO -->
+            <div class="card">
+                <h3>✖️ MULTIPLICAÇÃO (Grupos iguais)</h3>
+                <p>Multiplicar significa formar grupos com a mesma quantidade. Ex: 3 × 2 = 3 grupos com 2 elementos cada.</p>
+                <div class="control-group">
+                    <input type="number" id="multA" value="3" step="1" style="width: 100px;"> ×
+                    <input type="number" id="multB" value="2" step="1" style="width: 100px;">
+                    <button id="calcularMult">= Multiplicar</button>
+                </div>
+                <div id="visualMult" class="visual-box" style="font-size: 1.4rem;">🎈🎈 | 🎈🎈 | 🎈🎈  = 6 balões</div>
+                <div id="passoMult" class="passo-passo">3 grupos de 2 = 6 no total.</div>
+            </div>
+            <!-- DIVISÃO -->
+            <div class="card">
+                <h3>➗ DIVISÃO (Compartilhar igualmente)</h3>
+                <p>Dividir é repartir em partes iguais. 12 ÷ 3 = 4 → 12 itens para 3 grupos, cada grupo recebe 4.</p>
+                <div class="control-group">
+                    <input type="number" id="divA" value="12" step="1" style="width: 100px;"> ÷
+                    <input type="number" id="divB" value="3" step="1" style="width: 100px;" min="1">
+                    <button id="calcularDiv">= Dividir</button>
+                </div>
+                <div id="visualDiv" class="visual-box">🍪🍪🍪🍪🍪🍪🍪🍪🍪🍪🍪🍪  dividido em 3 grupos = 4 biscoitos cada</div>
+                <div id="passoDiv" class="passo-passo">Compartilhe 12 igualmente entre 3 pessoas: cada uma recebe 4.</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SEÇÃO PRÁTICA INTERATIVA COM DICAS NEUROPEDAGÓGICAS -->
+    <section>
+        <h2>🧠💪 Vamos praticar? Exercício Rápido</h2>
+        <div class="card" style="background: #FFF2E0;">
+            <p><strong>Pergunta 1:</strong> O número 14 é par ou ímpar?</p>
+            <div class="control-group">
+                <button id="respPar">✅ Par</button>
+                <button id="respImpar">🔸 Ímpar</button>
+                <span id="feedbackQuiz1" style="margin-left: 10px;"></span>
+            </div>
+            <p><strong>Pergunta 2:</strong> Qual o resultado de 5 × 3 ?</p>
+            <div class="control-group">
+                <button id="respMult15">15</button>
+                <button id="respMult8">8</button>
+                <button id="respMult10">10</button>
+                <span id="feedbackQuiz2"></span>
+            </div>
+            <p><strong>Pergunta 3:</strong> 6 ÷ 2 é igual a ? (compartilhar 6 doces entre 2 crianças)</p>
+            <div class="control-group">
+                <button id="respDiv3">3</button>
+                <button id="respDiv2">2</button>
+                <button id="respDiv4">4</button>
+                <span id="feedbackQuiz3"></span>
+            </div>
+            <div class="passo-passo" style="margin-top: 10px;">✨ Se errar, não tem problema! Leia novamente os exemplos, cada erro nos ensina algo novo ✨</div>
+        </div>
+    </section>
+
+    <footer>
+        <p>📘 Professor Anderson Daniel: “Matemática é sobre explorar com afeto. Cada um aprende de um jeito. Parabéns pelo seu esforço!” 🧸</p>
+        <p>🌻 Para qualquer dificuldade, releia os passos e use os visuais coloridos. Você é capaz! 🌻</p>
+    </footer>
+</div>
+
+<script>
+    // ---------- PAR E ÍMPAR INTERATIVO + VISUAL ----------
+    const numInput = document.getElementById('numParImpar');
+    const verifBtn = document.getElementById('verificarParImpar');
+    const resultadoDiv = document.getElementById('resultadoParImpar');
+    const visParImpar = document.getElementById('parImparVis');
+
+    function atualizarParImparVisual(num) {
+        if (isNaN(num)) num = 0;
+        let resto = num % 2;
+        let limite = Math.min(num, 20);
+        if (num > 20) {
+            visParImpar.innerHTML = `🔢 ${num} itens (muitos!)<br> ${resto===0 ? 'É par, pode dividir exato.' : 'Ímpar, sobra 1.'}`;
+            return;
+        }
+        if (resto === 0) {
+            let metade = num / 2;
+            let fileira1 = "🔵".repeat(metade);
+            let fileira2 = "🔵".repeat(metade);
+            visParImpar.innerHTML = `<div style="font-size:1.8rem">${fileira1}<br>${fileira2}</div><div>✓ Grupos iguais sem sobra</div>`;
+        } else {
+            let inteiro = Math.floor(num / 2);
+            let fileira1 = "🟠".repeat(inteiro);
+            let fileira2 = "🟠".repeat(inteiro);
+            let sobra = "🔴";
+            visParImpar.innerHTML = `<div style="font-size:1.8rem">${fileira1}<br>${fileira2}<br>🟡 Sobra: ${sobra}</div><div>⚠️ Um elemento fica sem par.</div>`;
+        }
+        if (num === 0) visParImpar.innerHTML = "0 é par (neutro) ✅";
+    }
+
+    function verificarParImpar() {
+        let valor = parseInt(numInput.value);
+        if (isNaN(valor)) {
+            resultadoDiv.innerHTML = "⚠️ Digite um número válido.";
+            return;
+        }
+        let explicacao = getParImparExplicacao(valor);
+        resultadoDiv.innerHTML = `<strong>📖 Passo a passo:</strong> ${explicacao}`;
+        atualizarParImparVisual(valor);
+    }
+
+    numInput.addEventListener('input', () => {
+        let val = parseInt(numInput.value);
+        if(!isNaN(val)) atualizarParImparVisual(val);
+    });
+    verifBtn.addEventListener('click', verificarParImpar);
+    atualizarParImparVisual(6);
+    verificarParImpar();
+
+    // ---------- NÚMEROS PRIMOS COM EXPLICAÇÃO DETALHADA -------------
+    const primoInput = document.getElementById('numPrimo');
+    const testarPrimoBtn = document.getElementById('testarPrimo');
+    const resultadoPrimoDiv = document.getElementById('resultadoPrimo');
+
+    function explicarPrimo(num) {
+        if (isNaN(num) || num < 1) return "Digite um número positivo (1 a 100).";
+        if (num > 100) return "Número grande, mas vale a lógica! Vou analisar até 100 para visualização.";
+        let divisores = [];
+        for (let i = 1; i <= num; i++) {
+            if (num % i === 0) divisores.push(i);
+        }
+        let primo = isPrime(num);
+        if (primo) {
+            return `✅ ${num} é PRIMO! ✅<br><strong>🔍 Passo a passo:</strong> Testamos divisões: ${num} só pode ser dividido exatamente por 1 e por ${num}. Nenhum outro número (2,3,4... até ${num-1}) divide ${num} sem resto. Por isso é primo!<br>📌 Lista de divisores: ${divisores.join(', ')}.`;
+        } else {
+            let naoPrimoExplicacao = `❌ ${num} NÃO é primo. Porque ele tem outros divisores além de 1 e ele mesmo.<br>🔎 Divisores encontrados: ${divisores.join(', ')}. Por exemplo, ${divisores[1]} × ${num/divisores[1]} = ${num}. Ele pode ser dividido em grupos iguais.<br>✨ Dica: Números primos têm exatamente 2 divisores.`;
+            return naoPrimoExplicacao;
+        }
+    }
+
+    function atualizarPrimo() {
+        let val = parseInt(primoInput.value);
+        if (isNaN(val)) resultadoPrimoDiv.innerHTML = "Digite um número.";
+        else resultadoPrimoDiv.innerHTML = explicarPrimo(val);
+    }
+    testarPrimoBtn.addEventListener('click', atualizarPrimo);
+    primoInput.addEventListener('input', atualizarPrimo);
+    atualizarPrimo();
+
+    // ---------- OPERAÇÕES (SOMA, SUB, MULT, DIV) com visual emojis ----------
+    // SOMA (CORRIGIDA)
+    const somaA = document.getElementById('somaA');
+    const somaB = document.getElementById('somaB');
+    const visualSoma = document.getElementById('visualSoma');
+    const passoSoma = document.getElementById('passoSoma');
+    function atualizarSoma() {
+        let a = parseInt(somaA.value) || 0;
+        let b = parseInt(somaB.value) || 0;
+        let soma = a + b;
+        let limite = 15;
+        let textoVis = "";
+        if (a <= limite && b <= limite && soma <= 25) {
+            let emojisA = "🍎".repeat(a);
+            let emojisB = "🍊".repeat(b);
+            let totalEmojis = emojisA + emojisB;
+            textoVis = `${emojisA || '0'} + ${emojisB || '0'} = ${totalEmojis || '0'} (total ${soma} frutas)`;
+        } else {
+            textoVis = `🧮 ${a} + ${b} = ${soma} (muitos elementos, mas podemos contar: juntando dá ${soma})`;
+        }
+        visualSoma.innerHTML = `<div style="font-size: 1.6rem; word-break:break-word;">${textoVis}</div>`;
+        passoSoma.innerHTML = `📘 Passo a passo: Começamos com ${a} maçãs 🍎. Adicionamos + ${b} laranjas 🍊. Juntando tudo, temos ${a} maçãs e ${b} laranjas, total de ${soma} frutas. Juntar é somar! ✨`;
+    }
+    document.getElementById('calcularSoma').addEventListener('click', atualizarSoma);
+    somaA.addEventListener('input', atualizarSoma);
+    somaB.addEventListener('input', atualizarSoma);
+    atualizarSoma();
+
+    // SUBTRAÇÃO
+    const subA = document.getElementById('subA');
+    const subB = document.getElementById('subB');
+    const visualSub = document.getElementById('visualSub');
+    const passoSub = document.getElementById('passoSub');
+    function atualizarSub() {
+        let a = parseInt(subA.value) || 0;
+        let b = parseInt(subB.value) || 0;
+        let resto = a - b;
+        if (resto < 0) { visualSub.innerHTML = "⚠️ Não posso tirar mais do que tenho (negativo)"; passoSub.innerHTML = "❌ Subtração maior que o total. Experimente um número menor para tirar."; return; }
+        let limite = 12;
+        if (a <= limite && b <= limite && resto <= limite) {
+            let emojisInicio = "⭐".repeat(a);
+            let emojisRemover = "⭐".repeat(b);
+            let emojisFinal = "⭐".repeat(resto);
+            visualSub.innerHTML = `${emojisInicio}  ➖  (tirar ${b}) ${emojisRemover}  =  ${emojisFinal}  (sobram ${resto})`;
+        } else {
+            visualSub.innerHTML = `🧸 ${a} - ${b} = ${resto}. Ficamos com ${resto} unidades.`;
+        }
+        passoSub.innerHTML = `✏️ Passo a passo: Tinha ${a}. Tirei ${b}. Quantidade restante: ${resto}. Subtrair é "perder" ou "retirar".`;
+    }
+    document.getElementById('calcularSub').addEventListener('click', atualizarSub);
+    subA.addEventListener('input', atualizarSub);
+    subB.addEventListener('input', atualizarSub);
+    atualizarSub();
+
+    // MULTIPLICAÇÃO
+    const multA = document.getElementById('multA');
+    const multB = document.getElementById('multB');
+    const visualMult = document.getElementById('visualMult');
+    const passoMult = document.getElementById('passoMult');
+    function atualizarMult() {
+        let a = parseInt(multA.value) || 0;
+        let b = parseInt(multB.value) || 0;
+        let produto = a * b;
+        if (a > 8 || b > 8 || produto > 30) {
+            visualMult.innerHTML = `📦 ${a} grupos de ${b} elementos = total ${produto}. (muitos elementos, mas a lógica é: repetir grupos)`;
+        } else {
+            let grupos = [];
+            for (let i = 0; i < a; i++) {
+                grupos.push("🟢".repeat(b));
+            }
+            visualMult.innerHTML = `${grupos.join('  |  ')}  =  ${produto} itens no total.`;
+        }
+        passoMult.innerHTML = `🧩 Multiplicar é somar grupos iguais: ${a} vezes ${b} = ${a} grupos com ${b} cada → total ${produto}. Ex: ${b} + ${b} + ... (${a} vezes) = ${produto}.`;
+    }
+    document.getElementById('calcularMult').addEventListener('click', atualizarMult);
+    multA.addEventListener('input', atualizarMult);
+    multB.addEventListener('input', atualizarMult);
+    atualizarMult();
+
+    // DIVISÃO
+    const divA = document.getElementById('divA');
+    const divB = document.getElementById('divB');
+    const visualDiv = document.getElementById('visualDiv');
+    const passoDiv = document.getElementById('passoDiv');
+    function atualizarDiv() {
+        let a = parseInt(divA.value) || 0;
+        let b = parseInt(divB.value) || 1;
+        if (b === 0) { visualDiv.innerHTML = "🚫 Não podemos dividir por zero!"; passoDiv.innerHTML = "Divisão por zero não existe. Escolha divisor maior que zero."; return; }
+        let quociente = a / b;
+        if (!Number.isInteger(quociente)) {
+            visualDiv.innerHTML = `⚠️ ${a} ÷ ${b} = ${quociente.toFixed(2)} (não inteiro) → significa que não dá para compartilhar exatamente em grupos iguais.`;
+            passoDiv.innerHTML = `🔍 Divisão exata? ${a} não é múltiplo de ${b}. Haveria resto. Tente números que formam grupos certinhos.`;
+            return;
+        }
+        if (a <= 20 && b <= 10 && quociente <= 20) {
+            let simbolo = "🍪".repeat(a);
+            let grupos = [];
+            for (let i = 0; i < b; i++) grupos.push("🍪".repeat(quociente));
+            visualDiv.innerHTML = `${simbolo}  dividido em ${b} grupos iguais = ${grupos.join('  |  ')}  → cada grupo com ${quociente} itens.`;
+        } else {
+            visualDiv.innerHTML = `📌 ${a} ÷ ${b} = ${quociente}. Compartilhamos ${a} itens entre ${b} pessoas, cada um recebe ${quociente}.`;
+        }
+        passoDiv.innerHTML = `🥧 Divisão é repartir igualmente. ${a} ÷ ${b} = ${quociente}. Significa que ${a} itens divididos em ${b} grupos dá ${quociente} em cada grupo.`;
+    }
+    document.getElementById('calcularDiv').addEventListener('click', atualizarDiv);
+    divA.addEventListener('input', atualizarDiv);
+    divB.addEventListener('input', atualizarDiv);
+    atualizarDiv();
+
+    // QUIZ SIMPLES
+    document.getElementById('respPar').onclick = () => { document.getElementById('feedbackQuiz1').innerHTML = "✅ Correto! 14 é par porque termina em 4 e 14 ÷ 2 = 7 exato."; };
+    document.getElementById('respImpar').onclick = () => { document.getElementById('feedbackQuiz1').innerHTML = "❌ 14 é par! Termina em 4 e pode ser dividido por 2. Tente novamente."; };
+    document.getElementById('respMult15').onclick = () => { document.getElementById('feedbackQuiz2').innerHTML = "🎉 Perfeito! 5 × 3 = 15 (5 grupos de 3 ou 3 grupos de 5)."; };
+    document.getElementById('respMult8').onclick = () => { document.getElementById('feedbackQuiz2').innerHTML = "🔁 Quase! 5×3 não é 8. 5+5+5 = 15. Relembre multiplicação."; };
+    document.getElementById('respMult10').onclick = () => { document.getElementById('feedbackQuiz2').innerHTML = "📘 5×3 = 15 (e não 10). Tente visualizar grupos."; };
+    document.getElementById('respDiv3').onclick = () => { document.getElementById('feedbackQuiz3').innerHTML = "⭐ Excelente! 6 ÷ 2 = 3 (cada criança ganha 3 doces)."; };
+    document.getElementById('respDiv2').onclick = () => { document.getElementById('feedbackQuiz3').innerHTML = "🔁 6 ÷ 2 é 3, porque 2×3 = 6."; };
+    document.getElementById('respDiv4').onclick = () => { document.getElementById('feedbackQuiz3').innerHTML = "📖 6 ÷ 2 = 3. Dividir 6 em 2 grupos dá 3 em cada grupo."; };
+</script>
+</body>
+</html>
